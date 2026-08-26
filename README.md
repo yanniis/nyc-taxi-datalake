@@ -26,9 +26,12 @@ Le notebook est prévu pour couvrir 2009–2026, mais faute d'espace disque disp
 
 ## Reproduire
 
-```bash
-docker compose up -d          # cluster HDFS pour la démo bronze
+```powershell
+docker compose up -d              # cluster HDFS pour la démo bronze
+.\start_spark_cluster.ps1          # master + worker Spark standalone (spark://127.0.0.1:7077)
 jupyter nbconvert --to notebook --execute --inplace atelier_datalake_taxi_nyc.ipynb
 ```
 
 Nécessite : Python 3.13, PySpark 3.5.x (voir notebook pour la configuration Hadoop/winutils sous Windows), Docker Desktop.
+
+Le job Silver/Gold tourne sur un vrai cluster Spark standalone (master + worker, `spark://127.0.0.1:7077`) et non en mode `local[*]`, démarré via `start_spark_cluster.ps1`. Master et worker tournent sur l'hôte (pas en conteneur) car le pipeline lit/écrit directement sur le système de fichiers local (`_silver/`, `_gold/`, `_ref/`) — seule l'ingestion Bronze passe par HDFS/Docker. UI master : http://127.0.0.1:8080, UI worker : http://127.0.0.1:8081.

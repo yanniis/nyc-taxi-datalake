@@ -15,3 +15,9 @@ _gold/
 __pycache__/
 *.pyc
 .DS_Store
+
+# logs cluster Spark standalone local (start_spark_cluster.ps1)
+spark-master.log
+spark-master.err.log
+spark-worker.log
+spark-worker.err.log
